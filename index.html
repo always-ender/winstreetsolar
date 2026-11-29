@@ -77,7 +77,7 @@ h1{letter-spacing:-0.03em}
 .ws-live{animation:ws-blink 2s ease-in-out infinite}
 .ws-range{width:100%;accent-color:#D08F00;min-height:44px}
 .ws-mcta{display:none}
-@media (max-width:760px){.ws-mcta{display:block}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}
+@media (max-width:760px){.ws-mcta{display:block}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}#stats .disp{font-size:34px !important}
 .ws-root h2{font-size:30px !important}
 .ws-root h1{font-size:44px !important}
 .slab{padding:48px 20px !important;border-radius:28px}
@@ -152,7 +152,7 @@ html,body{overflow-x:hidden}
 
 
 <section id="stats" class="slab-band" style="margin-top:56px">
-<div style="max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px">
+<div style="max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:28px">
 <template v-for="s in stats">
 <div><div class="disp" style="font-size:48px;line-height:1.05">{{s.value}}</div><div style="font-size:15px;color:#6B5A33;margin-top:6px">{{s.label}}</div></div>
 </template>
@@ -168,7 +168,7 @@ html,body{overflow-x:hidden}
 <p class="eyebrow" style="color:#2F6A9E">Who it's for</p>
 <h2 style="margin:12px 0 0;font-size:40px;line-height:1.1">Power for the way you already work</h2>
 <p style="margin:16px 0 0;color:#4F5966;font-weight:400">Solar peaks at midday, when factories run hardest. The best fit is a Bengaluru HT connection with steady daytime load.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:32px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin-top:32px">
 <template v-for="ind in industries">
 <div class="nu-sm" style="border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6A9E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="ind.icon"></path></svg>{{ind.name}}
