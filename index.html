@@ -76,8 +76,15 @@ h1{letter-spacing:-0.03em}
 .ws-flow{background-image:repeating-linear-gradient(90deg,#F0A500 0 10px,transparent 10px 28px);animation:ws-flow 1.2s linear infinite}
 .ws-live{animation:ws-blink 2s ease-in-out infinite}
 .ws-range{width:100%;accent-color:#D08F00;min-height:44px}
-.ws-mcta{display:none}
-@media (max-width:760px){.ws-mcta{display:block}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}#stats .disp{font-size:34px !important}
+.ws-mcta{position:fixed;right:24px;bottom:24px;z-index:30;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s ease}
+.ws-cta-pill{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px 10px 10px 14px;border-radius:22px;background:linear-gradient(135deg,rgba(38,48,60,0.92),rgba(24,31,40,0.94));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.14);box-shadow:0 18px 40px rgba(24,31,40,0.32),0 2px 6px rgba(24,31,40,0.2),inset 0 1px 0 rgba(255,255,255,0.12)}
+.ws-cta-pill:hover{color:#FFFFFF}
+.ws-cta-mark{flex:none;width:42px;height:42px;border-radius:14px;background:rgba(240,165,0,0.14);border:1px solid rgba(240,165,0,0.3);display:flex;align-items:center;justify-content:center}
+.ws-cta-go{flex:none;width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#FFC94D,#F0A500);display:flex;align-items:center;justify-content:center;margin-left:6px;box-shadow:0 6px 16px rgba(240,165,0,0.35);transition:transform .2s ease}
+.ws-cta-pill:hover .ws-cta-go{transform:translateX(3px)}
+@keyframes ws-cta-nudge{0%,88%,100%{transform:translateX(0)}92%{transform:translateX(4px)}96%{transform:translateX(0)}}
+.ws-cta-go svg{animation:ws-cta-nudge 5s ease-in-out infinite}
+@media (max-width:760px){.ws-mcta{left:12px;right:12px;bottom:12px}.ws-cta-pill{justify-content:space-between}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}#stats .disp{font-size:34px !important}
 .ws-root h2{font-size:30px !important}
 .ws-root h1{font-size:44px !important}
 .slab{padding:48px 20px !important;border-radius:28px}
@@ -86,7 +93,7 @@ h1{letter-spacing:-0.03em}
 .ws-root>nav>div{padding:12px 16px !important}
 .ws-root footer>div{padding-bottom:110px !important}}
 html,body{overflow-x:hidden}
-@media (prefers-reduced-motion:reduce){.ws-rays,.ws-halo,.ws-glint,.ws-flow,.ws-live,.ws-raybeams,.ws-d1,.ws-d2,.ws-d3,.ws-sunglow,.ws-ph,.ws-logo-spin,.ws-logo-breathe,.ws-logo-glow{animation:none}}
+@media (prefers-reduced-motion:reduce){.ws-rays,.ws-halo,.ws-glint,.ws-flow,.ws-live,.ws-raybeams,.ws-d1,.ws-d2,.ws-d3,.ws-sunglow,.ws-ph,.ws-logo-spin,.ws-logo-breathe,.ws-logo-glow,.ws-cta-go svg{animation:none}}
 </style>
 
 <style>[v-cloak]{display:none}html{scroll-behavior:smooth}</style>
@@ -627,8 +634,15 @@ html,body{overflow-x:hidden}
 </div>
 </footer>
 
-<div class="ws-mcta" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:30">
-<a href="#reserve" @click="nav.reserve" style="display:block;text-align:center;text-decoration:none;padding:16px;border-radius:14px;font-weight:500;background:#26303C;color:#FFFFFF;box-shadow:0 8px 24px rgba(31,40,51,0.25)">Reserve an allocation <span style="color:#F0A500">→</span></a>
+<div class="ws-mcta" :style="`transform:${cta.transform};opacity:${cta.opacity};pointer-events:${cta.events}`">
+<a href="#reserve" @click="nav.reserve" class="ws-cta-pill" aria-label="Reserve an allocation, free and non-binding">
+<span class="ws-cta-mark" aria-hidden="true"><svg width="26" height="26" viewBox="-120 -120 240 240"><g class="ws-logo-spin"><path d="M0 -104L0 -50L-24 -50M73.5 -73.5L35.4 -35.4L18.4 -52.3M104 0L50 0L50 -24M73.5 73.5L35.4 35.4L52.3 18.4M0 104L0 50L24 50M-73.5 73.5L-35.4 35.4L-18.4 52.3M-104 0L-50 0L-50 24M-73.5 -73.5L-35.4 -35.4L-52.3 -18.4" fill="none" stroke="#F0A500" stroke-width="20" stroke-linejoin="round"></path></g></svg></span>
+<span style="display:flex;flex-direction:column;line-height:1.25;min-width:0">
+<span style="font-weight:600;font-size:16px;color:#FFFFFF;white-space:nowrap">Reserve an allocation</span>
+<span style="font-size:12.5px;color:rgba(255,255,255,0.68);white-space:nowrap">Free · Non-binding · Takes 2 minutes</span>
+</span>
+<span class="ws-cta-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2833" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</a>
 </div>
 
 </div>
@@ -641,11 +655,21 @@ class DCLogic { constructor(p) { this.props = p || {}; } }
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { view: 'home', sciStep: 0, sciAuto: true, step: 0, open: 0, estUnits: '', sent: false, hour: null, tick: 0, count: 0,
+    this.state = { ctaShow: false, view: 'home', sciStep: 0, sciAuto: true, step: 0, open: 0, estUnits: '', sent: false, hour: null, tick: 0, count: 0,
       form: { company: '', name: '', role: '', email: '', phone: '', conn: '', units: '', mw: '', notes: '' } };
   }
   componentDidMount() {
     this.timer = setInterval(() => this.setState({ tick: this.state.tick + 1 }), 30000);
+    this.onScroll = () => {
+      try {
+        const y = window.scrollY || 0;
+        const r = document.getElementById('reserve');
+        const inReserve = r ? r.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
+        const show = y > 520 && !inReserve;
+        if (show !== this.state.ctaShow) this.setState({ ctaShow: show });
+      } catch (e) {}
+    };
+    try { window.addEventListener('scroll', this.onScroll, { passive: true }); } catch (e) {}
     this.sciTimer = setInterval(() => { if (this.state.view === 'learn' && this.state.sciAuto) this.setState({ sciStep: (this.state.sciStep + 1) % 4 }); }, 5000);
     const run = () => {
       if (this.counted) return; this.counted = true;
@@ -662,7 +686,7 @@ class Component extends DCLogic {
     } catch (e) { run(); }
     this.fallback = setTimeout(run, 4000);
   }
-  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.sciTimer); clearTimeout(this.fallback); if (this.io) this.io.disconnect(); if (this.raf) cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { try { window.removeEventListener('scroll', this.onScroll); } catch (e) {} clearInterval(this.timer); clearInterval(this.sciTimer); clearTimeout(this.fallback); if (this.io) this.io.disconnect(); if (this.raf) cancelAnimationFrame(this.raf); }
   renderVals() {
     const email = this.props.email ?? '[YOUR EMAIL]';
     const phone = this.props.phone ?? '[YOUR PHONE]';
@@ -839,6 +863,7 @@ class Component extends DCLogic {
     const waHref = digits.length >= 10 ? 'https://wa.me/' + digits : '#reserve';
 
     return {
+      cta: { transform: this.state.ctaShow ? 'translateY(0)' : 'translateY(140%)', opacity: this.state.ctaShow ? 1 : 0, events: this.state.ctaShow ? 'auto' : 'none' },
       show, isHome: view === 'home', isLearn: view === 'learn', nav, sci, ladder, bars,
       img, cmp, steps, current: steps[this.state.step], stats, industries, route, est, milestones, faqs,
       estUnits: this.state.estUnits,
