@@ -77,7 +77,15 @@ h1{letter-spacing:-0.03em}
 .ws-live{animation:ws-blink 2s ease-in-out infinite}
 .ws-range{width:100%;accent-color:#D08F00;min-height:44px}
 .ws-mcta{display:none}
-@media (max-width:760px){.ws-mcta{display:block}.ws-route-line{display:none}.ws-navlinks{display:none}}
+@media (max-width:760px){.ws-mcta{display:block}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}
+.ws-root h2{font-size:30px !important}
+.ws-root h1{font-size:44px !important}
+.slab{padding:48px 20px !important;border-radius:28px}
+.slab-band{border-radius:28px}
+.eyebrow{font-size:11px !important;letter-spacing:0.1em !important}
+.ws-root>nav>div{padding:12px 16px !important}
+.ws-root footer>div{padding-bottom:110px !important}}
+html,body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){.ws-rays,.ws-halo,.ws-glint,.ws-flow,.ws-live,.ws-raybeams,.ws-d1,.ws-d2,.ws-d3,.ws-sunglow,.ws-ph,.ws-logo-spin,.ws-logo-breathe,.ws-logo-glow{animation:none}}
 </style>
 
@@ -113,7 +121,7 @@ h1{letter-spacing:-0.03em}
 <a href="#faq" @click="nav.faq" style="text-decoration:none;color:#4F5966">FAQ</a>
 </span>
 <a href="#top" @click="nav.learn" :style="`text-decoration:none;font-weight:600;color:${nav.learnColor};padding:9px 14px;border-radius:10px;background:${nav.learnBg}`">Solar 101</a>
-<a href="#reserve" @click="nav.reserve" style="text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:500;background:#26303C;color:#FFFFFF">Reserve</a>
+<a class="ws-navreserve" href="#reserve" @click="nav.reserve" style="text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:500;background:#26303C;color:#FFFFFF">Reserve</a>
 </div>
 </div>
 </nav>
@@ -123,7 +131,7 @@ h1{letter-spacing:-0.03em}
 <div class="slab" style="margin:0 auto !important;width:100%">
 <p class="eyebrow" style="color:#8A5600">Group captive solar · Andhra Pradesh to Bengaluru</p>
 <h1 style="margin:18px auto 0;font-size:clamp(48px,7vw,88px);line-height:1.02;max-width:900px">Power your business with the sun.</h1>
-<p style="margin: 24px auto 0; font-size: clamp(19px,2vw,23px); color: #3D4754; max-width: 620px; font-weight: 400; width: 800px">Co-own a solar plant. Lock in your power cost for 25 years.</p>
+<p style="margin: 24px auto 0; font-size: clamp(19px,2vw,23px); color: #3D4754; max-width: 620px; font-weight: 400">Co-own a solar plant. Lock in your power cost for 25 years.</p>
 <p style="margin:10px auto 0;font-size:15px;color:#5F6976">35.5 MW for Bengaluru businesses · Reserving is free and non-binding</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:36px">
 <a href="#reserve" style="display:inline-block;text-decoration:none;padding:17px 30px;border-radius:14px;font-weight:500;background:#26303C;color:#FFFFFF">Reserve an allocation <span style="color:#F0A500">→</span></a>
