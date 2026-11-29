@@ -846,7 +846,7 @@ class Component extends DCLogic {
 }
 
 (function () {
-  const PROPS = {"email": "", "phone": "", "cin": "", "address": ""};
+  const PROPS = {"email": "enderasthra@gmail.com", "phone": "", "cin": "", "address": ""};
   Object.keys(PROPS).forEach((k) => { if (!PROPS[k]) PROPS[k] = null; });
   const comp = new Component(PROPS);
   comp.props = new Proxy(PROPS, { get: (t, k) => (t[k] == null ? undefined : t[k]) });
