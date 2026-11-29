@@ -76,7 +76,7 @@ h1{letter-spacing:-0.03em}
 .ws-flow{background-image:repeating-linear-gradient(90deg,#F0A500 0 10px,transparent 10px 28px);animation:ws-flow 1.2s linear infinite}
 .ws-live{animation:ws-blink 2s ease-in-out infinite}
 .ws-range{width:100%;accent-color:#D08F00;min-height:44px}
-.ws-mcta{position:fixed;right:24px;bottom:24px;z-index:30;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s ease}
+.ws-root>.ws-mcta{position:fixed;right:24px;bottom:24px;z-index:30;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s ease}
 .ws-cta-pill{display:flex;align-items:center;gap:14px;text-decoration:none;padding:10px 10px 10px 14px;border-radius:22px;background:linear-gradient(135deg,rgba(38,48,60,0.92),rgba(24,31,40,0.94));-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.14);box-shadow:0 18px 40px rgba(24,31,40,0.32),0 2px 6px rgba(24,31,40,0.2),inset 0 1px 0 rgba(255,255,255,0.12)}
 .ws-cta-pill:hover{color:#FFFFFF}
 .ws-cta-mark{flex:none;width:42px;height:42px;border-radius:14px;background:rgba(240,165,0,0.14);border:1px solid rgba(240,165,0,0.3);display:flex;align-items:center;justify-content:center}
@@ -84,7 +84,7 @@ h1{letter-spacing:-0.03em}
 .ws-cta-pill:hover .ws-cta-go{transform:translateX(3px)}
 @keyframes ws-cta-nudge{0%,88%,100%{transform:translateX(0)}92%{transform:translateX(4px)}96%{transform:translateX(0)}}
 .ws-cta-go svg{animation:ws-cta-nudge 5s ease-in-out infinite}
-@media (max-width:760px){.ws-mcta{left:12px;right:12px;bottom:12px}.ws-cta-pill{justify-content:space-between}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}#stats .disp{font-size:34px !important}
+@media (max-width:760px){.ws-root>.ws-mcta{left:12px;right:12px;bottom:12px}.ws-cta-pill{justify-content:space-between}.ws-route-line{display:none !important}.ws-navlinks{display:none !important}.ws-navreserve{display:none !important}.ws-brand .disp{font-size:18px !important}.ws-hero-photo{aspect-ratio:4/3 !important;border-radius:24px !important}#stats .disp{font-size:34px !important}
 .ws-root h2{font-size:30px !important}
 .ws-root h1{font-size:44px !important}
 .slab{padding:48px 20px !important;border-radius:28px}
